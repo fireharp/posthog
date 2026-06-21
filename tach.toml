@@ -105,6 +105,7 @@ depends_on = [
     "products.slack_app",
     "products.streamlit_apps",
     "products.surveys",
+    "products.tag_management",
     "products.tasks",
     "products.tracing",
     "products.user_interviews",
@@ -393,6 +394,13 @@ layer = "modules"
 path = "products.mcp_store"
 depends_on = [
     "ee",
+    "posthog",
+]
+layer = "modules"
+
+[[modules]]
+path = "products.tag_management"
+depends_on = [
     "posthog",
 ]
 layer = "modules"

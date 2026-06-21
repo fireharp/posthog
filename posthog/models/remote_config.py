@@ -317,6 +317,18 @@ class RemoteConfig(UUIDTModel):
         else:
             config["productTours"] = False
 
+        # MARK: Tag management
+        try:
+            from products.tag_management.backend.logic import (  # noqa: PLC0415 - keeps product import off the model import path
+                get_published_config,
+            )
+
+            tag_management_config = get_published_config(team.id)
+            if tag_management_config is not None:
+                config["tagManagement"] = tag_management_config
+        except Exception:
+            logger.exception("Failed to build tag management remote config", team_id=team.id)
+
         config["defaultIdentifiedOnly"] = True  # Support old SDK versions with setting that is now the default
 
         # MARK: Site apps - we want to eventually inline the JS but that will come later

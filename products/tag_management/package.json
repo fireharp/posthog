@@ -1,0 +1,13 @@
+{
+    "name": "@posthog/products-tag-management",
+    "scripts": {
+        "backend:test": "pytest -c ../../pytest.ini --rootdir ../.. backend/tests -v --tb=short"
+    },
+    "peerDependencies": {
+        "@posthog/icons": "*",
+        "@posthog/lemon-ui": "*",
+        "@storybook/react": "*",
+        "@types/react": "*",
+        "react": "*"
+    }
+}
